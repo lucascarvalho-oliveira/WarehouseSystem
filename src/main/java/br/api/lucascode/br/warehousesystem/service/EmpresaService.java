@@ -1,7 +1,7 @@
 package br.api.lucascode.br.warehousesystem.service;
 
-import br.api.lucascode.br.warehousesystem.dto.empresa.EmpresaRequestDto;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.empresa.CnpjIncorretoException;
+import br.api.lucascode.br.warehousesystem.dto.empresa.EmpresaResponseDTO;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.cnpj.CNPJIncorretoException;
 import br.api.lucascode.br.warehousesystem.model.Empresa;
 import br.api.lucascode.br.warehousesystem.repository.EmpresaRepository;
 import br.api.lucascode.br.warehousesystem.validation.CnpjValidation;
@@ -17,12 +17,12 @@ public class EmpresaService {
         this.validationCnpj = validationCnpj;
     }
 
-    public EmpresaRequestDto salvarEmpresa(Empresa empresa){
+    public EmpresaResponseDTO salvarEmpresa(Empresa empresa){
         if(!validationCnpj.ComfirmarCnpj(empresa.getCnpj())){
-            throw new CnpjIncorretoException("CNPJ invalido");
+            throw new CNPJIncorretoException("CNPJ invalido");
         }
 
         repositoryEmpresa.save(empresa);
-        return new EmpresaRequestDto("Empresa salva com sucesso!");
+        return new EmpresaResponseDTO("Empresa salva com sucesso!");
     }
 }

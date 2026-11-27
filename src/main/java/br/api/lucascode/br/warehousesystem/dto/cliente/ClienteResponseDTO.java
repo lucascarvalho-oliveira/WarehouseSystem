@@ -1,6 +1,6 @@
 package br.api.lucascode.br.warehousesystem.dto.cliente;
 
-public record ClienteRequestDto(
+public record ClienteResponseDTO(
         String mensagem
 ) {
 }

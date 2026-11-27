@@ -1,7 +1,7 @@
 package br.api.lucascode.br.warehousesystem.exception;
 
-import br.api.lucascode.br.warehousesystem.exception.exceptions.cliente.CpfIncorretoException;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.empresa.CnpjIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.cpf.CPFIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.cnpj.CNPJIncorretoException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,9 +11,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(CnpjIncorretoException.class)
+    // Exception CNPJ
+    @ExceptionHandler(CNPJIncorretoException.class)
     public ResponseEntity<ErroResponse> handleCnpjIncorreto(
-            CnpjIncorretoException ex, HttpServletRequest request){
+            CNPJIncorretoException ex, HttpServletRequest request){
 
         ErroResponse erro = new ErroResponse(
                 HttpStatus.NOT_FOUND.value(),
@@ -22,9 +23,10 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
     }
 
-    @ExceptionHandler(CpfIncorretoException.class)
+    // Exception CPF
+    @ExceptionHandler(CPFIncorretoException.class)
     public ResponseEntity<ErroResponse> handleCpfIncorreto(
-            CpfIncorretoException ex, HttpServletRequest request){
+            CPFIncorretoException ex, HttpServletRequest request){
 
         ErroResponse erro = new ErroResponse(
                 HttpStatus.NOT_FOUND.value(),

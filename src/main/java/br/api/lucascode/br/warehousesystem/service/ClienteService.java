@@ -1,8 +1,8 @@
 package br.api.lucascode.br.warehousesystem.service;
 
-import br.api.lucascode.br.warehousesystem.dto.cliente.ClienteRequestDto;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.cliente.CpfIncorretoException;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.empresa.CnpjIncorretoException;
+import br.api.lucascode.br.warehousesystem.dto.cliente.ClienteResponseDTO;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.cpf.CPFIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.cnpj.CNPJIncorretoException;
 import br.api.lucascode.br.warehousesystem.model.Cliente;
 import br.api.lucascode.br.warehousesystem.model.enums.TipoDocumento;
 import br.api.lucascode.br.warehousesystem.repository.ClienteRepository;
@@ -24,16 +24,16 @@ public class ClienteService {
         this.validationCpf = validationCpf;
     }
 
-    public ClienteRequestDto salvarCliente(Cliente cliente){
+    public ClienteResponseDTO salvarCliente(Cliente cliente){
         if(cliente.getTipoDocumento() == TipoDocumento.CPF &&
                 !validationCpf.confirmaCpf(cliente.getDocumento())){
-            throw new CpfIncorretoException("CPF invalido");
+            throw new CPFIncorretoException("CPF invalido");
         }
         if(cliente.getTipoDocumento() == TipoDocumento.CNPJ &&
                 !validationCnpj.ComfirmarCnpj(cliente.getDocumento())){
-            throw new CnpjIncorretoException("CNPJ incorreto");
+            throw new CNPJIncorretoException("CNPJ incorreto");
         }
         repositoryCliente.save(cliente);
-        return new ClienteRequestDto("Clinete salvo com sucesso!");
+        return new ClienteResponseDTO("Clinete salvo com sucesso!");
     }
 }
