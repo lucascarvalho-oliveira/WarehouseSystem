@@ -6,18 +6,18 @@ import br.api.lucascode.br.warehousesystem.exception.exceptions.cnpj.CNPJIncorre
 import br.api.lucascode.br.warehousesystem.model.Cliente;
 import br.api.lucascode.br.warehousesystem.model.enums.TipoDocumento;
 import br.api.lucascode.br.warehousesystem.repository.ClienteRepository;
-import br.api.lucascode.br.warehousesystem.validation.CnpjValidation;
-import br.api.lucascode.br.warehousesystem.validation.CpfValidation;
+import br.api.lucascode.br.warehousesystem.validation.CNPJValidation;
+import br.api.lucascode.br.warehousesystem.validation.CPFValidation;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ClienteService {
     private final ClienteRepository repositoryCliente;
-    private final CnpjValidation validationCnpj;
-    private final CpfValidation validationCpf;
+    private final CNPJValidation validationCnpj;
+    private final CPFValidation validationCpf;
 
-    public ClienteService(ClienteRepository repositoryCliente, CnpjValidation validationCnpj,
-                          CpfValidation validationCpf){
+    public ClienteService(ClienteRepository repositoryCliente, CNPJValidation validationCnpj,
+                          CPFValidation validationCpf){
 
         this.repositoryCliente = repositoryCliente;
         this.validationCnpj = validationCnpj;
@@ -30,7 +30,7 @@ public class ClienteService {
             throw new CPFIncorretoException("CPF invalido");
         }
         if(cliente.getTipoDocumento() == TipoDocumento.CNPJ &&
-                !validationCnpj.ComfirmarCnpj(cliente.getDocumento())){
+                !validationCnpj.ConfirmarCnpj(cliente.getDocumento())){
             throw new CNPJIncorretoException("CNPJ incorreto");
         }
         repositoryCliente.save(cliente);

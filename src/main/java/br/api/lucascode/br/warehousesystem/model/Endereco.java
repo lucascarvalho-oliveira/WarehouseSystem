@@ -22,7 +22,7 @@ public class Endereco {
     @NotBlank
     private String estado;
     @NotBlank
-    private String cep;
+    private String CEP;
     @NotBlank
     private String Rua;
     @NotBlank

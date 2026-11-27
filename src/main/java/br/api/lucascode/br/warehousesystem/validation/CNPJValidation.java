@@ -4,17 +4,17 @@ import br.api.lucascode.br.warehousesystem.exception.exceptions.cnpj.CNPJIncorre
 import org.springframework.stereotype.Component;
 
 @Component
-public class CnpjValidation {
+public class CNPJValidation {
 
-    public boolean ComfirmarCnpj (String cnpj){
-        if(cnpj == null || !ehValido(cnpj.replaceAll("\\D", ""))){
+    public boolean ConfirmarCnpj (String cnpj){
+        if(!ehValido(cnpj.replaceAll("\\D", ""))){
             throw new CNPJIncorretoException("CNPJ inválido");
         }
         return true;
     }
 
     private boolean ehValido(String cnpj){
-        return cnpj.length() == 14 && validarRepeticao(cnpj) && digitos(cnpj);
+        return cnpj.length() == 14 && validarRepeticao(cnpj) && verificarDigitos(cnpj);
     }
 
     private boolean validarRepeticao(String cnpj){
@@ -29,12 +29,12 @@ public class CnpjValidation {
         return !ehIguais;
     }
 
-    private boolean digitos(String cnpj){
-        int[] peso_1 = {5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2};
-        int[] peso_2 = {6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2};
+    private boolean verificarDigitos(String cnpj){
+        int[] peso1 = {5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2};
+        int[] peso2 = {6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2};
 
-        int primeiroDigito = validarDigito(cnpj.substring(0, 12), peso_1);
-        int segundoDigito = validarDigito(cnpj.substring(0, 13), peso_2);
+        int primeiroDigito = validarDigito(cnpj.substring(0, 12), peso1);
+        int segundoDigito = validarDigito(cnpj.substring(0, 13), peso2);
 
         return primeiroDigito == cnpj.charAt(12) - '0' && segundoDigito == cnpj.charAt(13) - '0';
     }
