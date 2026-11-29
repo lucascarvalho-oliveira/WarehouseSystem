@@ -18,17 +18,17 @@ public class Endereco {
     @NotBlank
     private String pais;
     @NotBlank
-    private String cidade;
-    @NotBlank
-    private String estado;
-    @NotBlank
     private String CEP;
     @NotBlank
     private String Rua;
     @NotBlank
     private String bairro;
-    @Positive
-    private Integer numero;
+    @NotBlank
+    private String numero;
+    @NotBlank
+    private String cidade;
+    @NotBlank
+    private String estado;
 
-    protected Endereco(){}
+    public Endereco(){}
 }

@@ -1,5 +1,6 @@
 package br.api.lucascode.br.warehousesystem.exception;
 
+import br.api.lucascode.br.warehousesystem.exception.exceptions.cep.CepIncorretoExceptions;
 import br.api.lucascode.br.warehousesystem.exception.exceptions.cpf.CPFIncorretoException;
 import br.api.lucascode.br.warehousesystem.exception.exceptions.cnpj.CNPJIncorretoException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -34,4 +35,17 @@ public class GlobalExceptionHandler {
         );
         return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
     }
+
+    // Exception CEP
+    @ExceptionHandler(CepIncorretoExceptions.class)
+    public ResponseEntity<ErroResponse> handleCepIncorreto(
+            CepIncorretoExceptions ex, HttpServletRequest request){
+
+        ErroResponse erro = new ErroResponse(
+                HttpStatus.NOT_FOUND.value(),
+                ex.getMessage()
+        );
+        return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
+    }
+
 }
