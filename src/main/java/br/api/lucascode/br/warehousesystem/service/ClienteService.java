@@ -1,8 +1,10 @@
 package br.api.lucascode.br.warehousesystem.service;
 
+import br.api.lucascode.br.warehousesystem.dto.cliente.ClienteRequestDTO;
 import br.api.lucascode.br.warehousesystem.dto.cliente.ClienteResponseDTO;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.cpf.CPFIncorretoException;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.cnpj.CNPJIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.CPFIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.CNPJIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.TelefoneIncorretoException;
 import br.api.lucascode.br.warehousesystem.model.Cliente;
 import br.api.lucascode.br.warehousesystem.model.enums.TipoDocumento;
 import br.api.lucascode.br.warehousesystem.repository.ClienteRepository;
@@ -24,16 +26,31 @@ public class ClienteService {
         this.validationCpf = validationCpf;
     }
 
-    public ClienteResponseDTO salvarCliente(Cliente cliente){
-        if(cliente.getTipoDocumento() == TipoDocumento.CPF &&
-                !validationCpf.confirmaCpf(cliente.getDocumento())){
-            throw new CPFIncorretoException("CPF invalido");
+    public ClienteResponseDTO salvarCliente(ClienteRequestDTO dtoCliente){
+        String documento = dtoCliente.documento();
+        TipoDocumento  tipo;
+
+        if(dtoCliente.telefone().length() != 9){
+            throw new TelefoneIncorretoException("Numero de telefone incorreto");
         }
-        if(cliente.getTipoDocumento() == TipoDocumento.CNPJ &&
-                !validationCnpj.ConfirmarCnpj(cliente.getDocumento())){
-            throw new CNPJIncorretoException("CNPJ incorreto");
+
+        if(documento.length() == 11) {
+            if (!validationCpf.confirmaCpf(dtoCliente.documento())
+                    || repositoryCliente.existsByDocumento(documento)) {
+                throw new CPFIncorretoException("CPF invalido");
+            }
+            tipo = TipoDocumento.CPF;
+
+        }else {
+            if (!validationCnpj.ConfirmarCnpj(dtoCliente.documento())
+                    || repositoryCliente.existsByDocumento(documento)) {
+                throw new CNPJIncorretoException("CNPJ incorreto");
+            }
+            tipo = TipoDocumento.CNPJ;
         }
+
+        Cliente cliente = dtoCliente.toEntity(tipo);
         repositoryCliente.save(cliente);
-        return new ClienteResponseDTO("Clinete salvo com sucesso!");
+        return new ClienteResponseDTO("Cliente salvo com sucesso!");
     }
 }

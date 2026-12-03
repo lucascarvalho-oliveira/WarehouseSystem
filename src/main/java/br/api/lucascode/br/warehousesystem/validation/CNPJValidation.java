@@ -1,6 +1,6 @@
 package br.api.lucascode.br.warehousesystem.validation;
 
-import br.api.lucascode.br.warehousesystem.exception.exceptions.cnpj.CNPJIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.CNPJIncorretoException;
 import org.springframework.stereotype.Component;
 
 @Component

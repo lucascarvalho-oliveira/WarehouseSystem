@@ -1,7 +1,7 @@
 package br.api.lucascode.br.warehousesystem.service;
 
 import br.api.lucascode.br.warehousesystem.dto.cep.ViaCepDTO;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.cep.CepIncorretoExceptions;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.CepIncorretoExceptions;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 

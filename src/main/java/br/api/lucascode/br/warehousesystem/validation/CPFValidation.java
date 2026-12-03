@@ -1,6 +1,6 @@
 package br.api.lucascode.br.warehousesystem.validation;
 
-import br.api.lucascode.br.warehousesystem.exception.exceptions.cpf.CPFIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.CPFIncorretoException;
 import org.springframework.stereotype.Component;
 
 @Component

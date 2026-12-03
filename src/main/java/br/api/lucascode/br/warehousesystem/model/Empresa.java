@@ -4,11 +4,13 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.List;
 
 @Entity
+@NoArgsConstructor
 @Getter
 @Setter
 public class Empresa {
@@ -17,16 +19,14 @@ public class Empresa {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_empresa")
     private Integer idEmpresa;
-    @NotBlank
+
     private String nome;
-    @NotBlank
+    private String telefone;
     private String cnpj;
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "id_endereco")
     private Endereco endereco;
-
-    protected Empresa(){}
 
     @OneToMany(mappedBy = "funcionario")@JsonIgnore
     List<Funcionario> funcionarios;

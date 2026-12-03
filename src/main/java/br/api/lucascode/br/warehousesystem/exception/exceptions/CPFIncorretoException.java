@@ -1,4 +1,4 @@
-package br.api.lucascode.br.warehousesystem.exception.exceptions.cpf;
+package br.api.lucascode.br.warehousesystem.exception.exceptions;
 
 public class CPFIncorretoException extends RuntimeException {
     public CPFIncorretoException(String message) {

@@ -1,9 +1,11 @@
 package br.api.lucascode.br.warehousesystem.exception;
 
-import br.api.lucascode.br.warehousesystem.exception.exceptions.cep.CepIncorretoExceptions;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.cpf.CPFIncorretoException;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.cnpj.CNPJIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.CepIncorretoExceptions;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.CPFIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.CNPJIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.TelefoneIncorretoException;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -11,6 +13,17 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    // Exception Unique
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErroResponse> handledadoDuplicado(
+            DataIntegrityViolationException ex, HttpServletRequest request){
+
+        ErroResponse erro = new ErroResponse(
+                HttpStatus.NOT_FOUND.value(),
+                ex.getMessage()
+        );
+        return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
+    }
 
     // Exception CNPJ
     @ExceptionHandler(CNPJIncorretoException.class)
@@ -48,4 +61,15 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
     }
 
+    // Exception Telefone
+    @ExceptionHandler(TelefoneIncorretoException.class)
+    public ResponseEntity<ErroResponse> handleTelefoneIncorreto(
+            TelefoneIncorretoException ex, HttpServletRequest request){
+
+        ErroResponse erro = new ErroResponse(
+                HttpStatus.NOT_FOUND.value(),
+                ex.getMessage()
+        );
+        return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
+    }
 }
