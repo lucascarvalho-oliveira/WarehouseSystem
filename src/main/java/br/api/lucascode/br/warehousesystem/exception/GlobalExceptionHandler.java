@@ -1,14 +1,13 @@
 package br.api.lucascode.br.warehousesystem.exception;
 
-import br.api.lucascode.br.warehousesystem.exception.exceptions.CepIncorretoExceptions;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.CPFIncorretoException;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.CNPJIncorretoException;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.TelefoneIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.*;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
@@ -25,10 +24,22 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
     }
 
+    // Exception Validation
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErroResponse> handlerArgumentNot(
+            MethodArgumentNotValidException ex, HttpServletRequest request){
+
+        ErroResponse erro = new ErroResponse(
+                HttpStatus.NOT_FOUND.value(),
+                ex.getMessage()
+        );
+        return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
+    }
+
     // Exception CNPJ
-    @ExceptionHandler(CNPJIncorretoException.class)
+    @ExceptionHandler(CNPJIncorretoExceptions.class)
     public ResponseEntity<ErroResponse> handleCnpjIncorreto(
-            CNPJIncorretoException ex, HttpServletRequest request){
+            CNPJIncorretoExceptions ex, HttpServletRequest request){
 
         ErroResponse erro = new ErroResponse(
                 HttpStatus.NOT_FOUND.value(),
@@ -38,9 +49,9 @@ public class GlobalExceptionHandler {
     }
 
     // Exception CPF
-    @ExceptionHandler(CPFIncorretoException.class)
+    @ExceptionHandler(CPFIncorretoExceptions.class)
     public ResponseEntity<ErroResponse> handleCpfIncorreto(
-            CPFIncorretoException ex, HttpServletRequest request){
+            CPFIncorretoExceptions ex, HttpServletRequest request){
 
         ErroResponse erro = new ErroResponse(
                 HttpStatus.NOT_FOUND.value(),
@@ -62,9 +73,21 @@ public class GlobalExceptionHandler {
     }
 
     // Exception Telefone
-    @ExceptionHandler(TelefoneIncorretoException.class)
+    @ExceptionHandler(TelefoneIncorretoExceptions.class)
     public ResponseEntity<ErroResponse> handleTelefoneIncorreto(
-            TelefoneIncorretoException ex, HttpServletRequest request){
+            TelefoneIncorretoExceptions ex, HttpServletRequest request){
+
+        ErroResponse erro = new ErroResponse(
+                HttpStatus.NOT_FOUND.value(),
+                ex.getMessage()
+        );
+        return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
+    }
+
+    // Exception senha
+    @ExceptionHandler(SenhaIncorretaExceptions.class)
+    public ResponseEntity<ErroResponse> handleSenhaIncorreto(
+            SenhaIncorretaExceptions ex, HttpServletRequest request){
 
         ErroResponse erro = new ErroResponse(
                 HttpStatus.NOT_FOUND.value(),

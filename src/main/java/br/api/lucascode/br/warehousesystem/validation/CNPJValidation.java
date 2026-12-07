@@ -1,6 +1,6 @@
 package br.api.lucascode.br.warehousesystem.validation;
 
-import br.api.lucascode.br.warehousesystem.exception.exceptions.CNPJIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.CNPJIncorretoExceptions;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -8,7 +8,7 @@ public class CNPJValidation {
 
     public boolean ConfirmarCnpj (String cnpj){
         if(!ehValido(cnpj.replaceAll("\\D", ""))){
-            throw new CNPJIncorretoException("CNPJ inválido");
+            throw new CNPJIncorretoExceptions("CNPJ inválido");
         }
         return true;
     }

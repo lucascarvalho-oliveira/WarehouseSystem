@@ -2,9 +2,9 @@ package br.api.lucascode.br.warehousesystem.service;
 
 import br.api.lucascode.br.warehousesystem.dto.cliente.ClienteRequestDTO;
 import br.api.lucascode.br.warehousesystem.dto.cliente.ClienteResponseDTO;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.CPFIncorretoException;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.CNPJIncorretoException;
-import br.api.lucascode.br.warehousesystem.exception.exceptions.TelefoneIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.CPFIncorretoExceptions;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.CNPJIncorretoExceptions;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.TelefoneIncorretoExceptions;
 import br.api.lucascode.br.warehousesystem.model.Cliente;
 import br.api.lucascode.br.warehousesystem.model.enums.TipoDocumento;
 import br.api.lucascode.br.warehousesystem.repository.ClienteRepository;
@@ -31,20 +31,20 @@ public class ClienteService {
         TipoDocumento  tipo;
 
         if(dtoCliente.telefone().length() != 9){
-            throw new TelefoneIncorretoException("Numero de telefone incorreto");
+            throw new TelefoneIncorretoExceptions("Numero de telefone incorreto");
         }
 
         if(documento.length() == 11) {
             if (!validationCpf.confirmaCpf(dtoCliente.documento())
                     || repositoryCliente.existsByDocumento(documento)) {
-                throw new CPFIncorretoException("CPF invalido");
+                throw new CPFIncorretoExceptions("CPF invalido");
             }
             tipo = TipoDocumento.CPF;
 
         }else {
             if (!validationCnpj.ConfirmarCnpj(dtoCliente.documento())
                     || repositoryCliente.existsByDocumento(documento)) {
-                throw new CNPJIncorretoException("CNPJ incorreto");
+                throw new CNPJIncorretoExceptions("CNPJ incorreto");
             }
             tipo = TipoDocumento.CNPJ;
         }

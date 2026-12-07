@@ -1,13 +1,13 @@
 package br.api.lucascode.br.warehousesystem.validation;
 
-import br.api.lucascode.br.warehousesystem.exception.exceptions.CPFIncorretoException;
+import br.api.lucascode.br.warehousesystem.exception.exceptions.CPFIncorretoExceptions;
 import org.springframework.stereotype.Component;
 
 @Component
 public class CPFValidation {
     public boolean confirmaCpf (String cpf){
         if(!heValido(cpf.replaceAll("\\D", ""))){
-            throw new CPFIncorretoException("CPF incorreto!");
+            throw new CPFIncorretoExceptions("CPF incorreto!");
         }
         return  true;
     }
