@@ -32,6 +32,10 @@ public class Cliente {
 
     private boolean emailConfirmado;
 
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "id_endereco")
+    private Endereco endereco;
+
     @ManyToOne
     @JoinColumn(name = "id_empresa")
     private Empresa empresa;

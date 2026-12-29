@@ -17,13 +17,15 @@ public class ClienteService {
     private final ClienteRepository repositoryCliente;
     private final CNPJValidation validationCnpj;
     private final CPFValidation validationCpf;
+    private final EnderecoService serviceEndereco;
 
     public ClienteService(ClienteRepository repositoryCliente, CNPJValidation validationCnpj,
-                          CPFValidation validationCpf){
+                          CPFValidation validationCpf, EnderecoService serviceEndereco){
 
         this.repositoryCliente = repositoryCliente;
         this.validationCnpj = validationCnpj;
         this.validationCpf = validationCpf;
+        this.serviceEndereco = serviceEndereco;
     }
 
     public ClienteResponseDTO salvarCliente(ClienteRequestDTO dtoCliente){
@@ -50,6 +52,8 @@ public class ClienteService {
         }
 
         Cliente cliente = dtoCliente.toEntity(tipo);
+
+        cliente.setEndereco(serviceEndereco.montarEndereco(dtoCliente.endereco()));
         repositoryCliente.save(cliente);
         return new ClienteResponseDTO("Cliente salvo com sucesso!");
     }
