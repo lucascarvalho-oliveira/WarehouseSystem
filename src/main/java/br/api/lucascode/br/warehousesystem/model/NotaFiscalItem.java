@@ -3,6 +3,7 @@ package br.api.lucascode.br.warehousesystem.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Positive;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
@@ -10,10 +11,13 @@ import java.math.BigDecimal;
 @Entity
 @Getter
 @Setter
+@NoArgsConstructor
 public class NotaFiscalItem {
 
-    @EmbeddedId
-    private NotaFiscalItemId id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_nota_fiscal_item")
+    private Integer id;
 
     @ManyToOne
     @MapsId("idProduto")
@@ -33,13 +37,4 @@ public class NotaFiscalItem {
     @Column(insertable = false, updatable = false)
     private BigDecimal precoTotal;
 
-    protected NotaFiscalItem(){}
-
-    public NotaFiscalItem(Produto produto, NotaFiscal notaFiscal, Integer quantidade, BigDecimal precoUnitario) {
-        this.produto = produto;
-        this.notaFiscal = notaFiscal;
-        this.id = new NotaFiscalItemId(produto.getIdProduto(), notaFiscal.getIdNotaFiscal());
-        this.quantidade = quantidade;
-        this.precoUnitario = precoUnitario;
-    }
 }

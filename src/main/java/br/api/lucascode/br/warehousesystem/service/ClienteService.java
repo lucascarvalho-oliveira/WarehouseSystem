@@ -37,18 +37,26 @@ public class ClienteService {
         }
 
         if(documento.length() == 11) {
-            if (!validationCpf.confirmaCpf(dtoCliente.documento())
-                    || repositoryCliente.existsByDocumento(documento)) {
+            if (!validationCpf.confirmaCpf(dtoCliente.documento())){
                 throw new CPFIncorretoExceptions("CPF invalido");
+
+            }else if(repositoryCliente.existsByDocumento(documento)){
+                throw new CPFIncorretoExceptions("CPF cadastrado");
+
+            }else {
+                tipo = TipoDocumento.CPF;
             }
-            tipo = TipoDocumento.CPF;
 
         }else {
-            if (!validationCnpj.ConfirmarCnpj(dtoCliente.documento())
-                    || repositoryCliente.existsByDocumento(documento)) {
+            if (!validationCnpj.ConfirmarCnpj(dtoCliente.documento())){
                 throw new CNPJIncorretoExceptions("CNPJ incorreto");
+
+            }else if(repositoryCliente.existsByDocumento(documento)){
+                throw new CNPJIncorretoExceptions("CNPJ cadastrado");
+
+            }else {
+                tipo = TipoDocumento.CNPJ;
             }
-            tipo = TipoDocumento.CNPJ;
         }
 
         Cliente cliente = dtoCliente.toEntity(tipo);

@@ -24,9 +24,11 @@ public class EmpresaService {
     }
 
     public EmpresaResponseDTO salvarEmpresa(EmpresaRequestDTO dtoEmpresa){
-        if(!validationCnpj.ConfirmarCnpj(dtoEmpresa.cnpj())
-                || repositoryEmpresa.existsByCnpj(dtoEmpresa.cnpj())){
+        if(!validationCnpj.ConfirmarCnpj(dtoEmpresa.cnpj())){
             throw new CNPJIncorretoExceptions("CNPJ invalido");
+
+        }else if(repositoryEmpresa.existsByCnpj(dtoEmpresa.cnpj())){
+            throw  new CNPJIncorretoExceptions("CNPJ cadastrada");
         }
 
         Empresa empresa = dtoEmpresa.toEntity();
